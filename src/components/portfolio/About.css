@@ -1,0 +1,197 @@
+.about-section {
+  width: 100%;
+  min-height: 100vh;
+  background: url('/assets/images/3.jpeg') no-repeat center center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  overflow: hidden;
+  perspective: 1500px;
+}
+
+.about-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 10, 5, 0.85);
+  z-index: 1;
+}
+
+.magical-book {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1100px;
+  height: 650px;
+  background: var(--color-parchment);
+  border-radius: 10px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.9), inset 0 0 60px rgba(92, 64, 51, 0.6);
+  border: 10px solid var(--color-wood);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.02) 48%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.02) 52%, rgba(0,0,0,0.05) 100%);
+}
+
+.magical-book.revealed {
+  cursor: default;
+}
+
+.living-map-background {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.map-paths {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0; left: 0;
+  opacity: 0.6;
+}
+
+.map-markings {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='50' y='50' font-family='serif' font-size='12' fill='rgba(92,64,51,0.1)' transform='rotate(-15 50 50)'%3EAurum%3C/text%3E%3Ctext x='300' y='250' font-family='serif' font-size='10' fill='rgba(92,64,51,0.08)' transform='rotate(20 300 250)'%3EArcana%3C/text%3E%3C/svg%3E") repeat;
+  opacity: 0.5;
+  animation: breathe 10s infinite alternate;
+}
+
+@keyframes breathe {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+.reveal-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-wood);
+  font-style: italic;
+  z-index: 10;
+  pointer-events: none;
+  letter-spacing: 1px;
+}
+
+.book-page {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+
+.left-page {
+  align-items: center;
+  border-right: 1px solid rgba(0,0,0,0.15);
+}
+
+.portrait-frame {
+  width: 320px;
+  height: 420px;
+  border: 10px solid var(--color-wood);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(197, 160, 89, 0.2);
+  padding: 5px;
+  background: var(--color-bronze);
+  position: relative;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.magical-book.revealed .portrait-frame {
+  pointer-events: auto;
+}
+
+.portrait-frame::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 1px solid var(--color-gold-muted);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.2) contrast(1.1) brightness(0.9);
+}
+
+.about-content {
+  color: var(--color-wood);
+  opacity: 0;
+  padding-left: 20px;
+  pointer-events: none;
+}
+
+.magical-book.revealed .about-content {
+  pointer-events: auto;
+}
+
+.handwritten {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  color: var(--color-wood);
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(92, 64, 51, 0.3);
+  padding-bottom: 10px;
+  display: inline-block;
+  letter-spacing: 2px;
+}
+
+.ink-text {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.9;
+  margin-bottom: 40px;
+  color: #2b1d14;
+}
+
+.about-quote {
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--color-wood);
+  opacity: 0.8;
+  font-family: var(--font-serif);
+  margin-top: 20px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .magical-book {
+    flex-direction: column;
+    height: auto;
+    min-height: auto;
+    transform: none !important; /* Disable 3D tilt on mobile */
+  }
+  .left-page {
+    border-right: none;
+    border-bottom: 1px solid rgba(0,0,0,0.15);
+    padding: 40px 20px;
+  }
+  .right-page {
+    padding: 40px 20px;
+  }
+  .portrait-frame {
+    width: 250px;
+    height: 330px;
+  }
+}

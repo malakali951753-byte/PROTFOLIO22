@@ -1,0 +1,302 @@
+.projects-section {
+  width: 100%;
+  min-height: 100vh;
+  background: url('/assets/images/4.jpeg') no-repeat center center/cover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  overflow: hidden;
+}
+
+.projects-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 10, 5, 0.85); /* Smooth dark overlay */
+  z-index: 1;
+}
+
+.projects-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.projects-title {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  color: var(--color-gold);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.projects-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--color-parchment-dark);
+}
+
+/* Potion Bottles Grid */
+.potions-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .potions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.potion-bottle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Glassmorphism Bottle Design */
+.bottle-cork {
+  width: 40px;
+  height: 25px;
+  background: linear-gradient(180deg, #8b5a2b, #5c3a21);
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 -2px 5px rgba(0,0,0,0.5);
+  z-index: 3;
+}
+
+.bottle-neck {
+  width: 30px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border-left: 2px solid rgba(255, 255, 255, 0.4);
+  border-right: 2px solid rgba(255, 255, 255, 0.2);
+  z-index: 2;
+}
+
+.bottle-body {
+  width: 160px;
+  height: 180px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 50% 50% 10px 10px / 60% 60% 10px 10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 4px solid rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 10px 0 20px rgba(255, 255, 255, 0.1),
+              inset -10px 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.potion-liquid {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 60%;
+  background: var(--potion-color, rgba(255,255,255,0.2));
+  opacity: 0.8;
+  transition: height 0.5s ease;
+  filter: saturate(1.5) brightness(1.2);
+}
+
+.potion-bottle:hover .potion-liquid {
+  height: 75%;
+}
+
+.liquid-surface {
+  position: absolute;
+  top: -10px;
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+/* Bubbles */
+.bubbles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  bottom: 0;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -10px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: rise 3s infinite ease-in;
+}
+.bubble.b1 { left: 20%; width: 8px; height: 8px; animation-duration: 2.5s; }
+.bubble.b2 { left: 50%; width: 12px; height: 12px; animation-duration: 4s; animation-delay: 1s; }
+.bubble.b3 { left: 70%; width: 6px; height: 6px; animation-duration: 3s; animation-delay: 2s; }
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+}
+
+/* Label */
+.potion-label {
+  position: absolute;
+  background: var(--color-parchment);
+  padding: 8px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--color-wood);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  z-index: 5;
+  text-align: center;
+  max-width: 90%;
+}
+
+.potion-label h3 {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  color: var(--color-wood);
+  margin: 0;
+}
+
+/* Dynamic Glow Configurations via CSS Variables */
+.glow-gold { --potion-color: #D4AF37; }
+.glow-cyan { --potion-color: #00F0FF; }
+.glow-purple { --potion-color: #A855F7; }
+.glow-green { --potion-color: #10B981; }
+
+.potion-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--potion-color);
+  filter: blur(40px);
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.potion-bottle:hover .potion-glow {
+  opacity: 0.5;
+}
+
+/* Glassmorphism Modal */
+.potion-modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.potion-modal-content {
+  background: rgba(30, 30, 40, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 40px var(--potion-color, rgba(255,255,255,0.2));
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  font-size: 1.5rem;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.3s;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+.modal-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.modal-bottle-icon {
+  width: 40px;
+  height: 60px;
+  border: 2px solid transparent;
+  border-radius: 10px 10px 20px 20px;
+  background: rgba(255,255,255,0.1);
+}
+
+.modal-title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.modal-desc {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.modal-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.tech-badge {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+}
+
+.modal-action-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: #111;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.modal-action-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
+}

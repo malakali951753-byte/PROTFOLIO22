@@ -1,0 +1,239 @@
+.contact-section {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: url('/assets/images/6.jpeg') no-repeat center center/cover;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 10, 5, 0.85); /* cinematic overlay */
+  z-index: 1;
+}
+
+.contact-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.contact-title {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  color: var(--color-gold);
+  letter-spacing: 4px;
+}
+
+.contact-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--color-parchment-dark);
+}
+
+.filigree-divider {
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-muted), transparent);
+  margin: 15px auto;
+}
+
+/* Desk / Layout */
+.desk-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* Envelope Container */
+.envelope-wrapper {
+  perspective: 1000px;
+  width: 320px;
+  height: 220px;
+  cursor: pointer;
+  margin-top: 60px; /* space for the letter to pull up */
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.envelope-wrapper:hover .envelope {
+  transform: translateY(-10px);
+}
+
+/* Back */
+.env-back {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: #c3b091; /* dark parchment / kraft paper */
+  border-radius: 4px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+/* The Letter */
+.env-letter {
+  position: absolute;
+  top: 5px; left: 5px; right: 5px;
+  height: 95%;
+  background: #fdf5e6; /* light creamy parchment */
+  border-radius: 4px;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Letter slides up significantly on hover */
+.envelope-wrapper:hover .env-letter {
+  transform: translateY(-120px);
+  z-index: 4; /* pops out in front of the flap */
+}
+
+.letter-content {
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+.letter-title {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: #3b2f2f;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #c3b091;
+  padding-bottom: 5px;
+}
+
+.letter-detail {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: #5c4033;
+  margin-bottom: 20px;
+  word-break: break-all;
+}
+
+.letter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.letter-btn {
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  padding: 8px 15px;
+  background: #8b7342; /* leather gold tone */
+  color: #fffde7;
+  text-decoration: none;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.letter-btn:hover {
+  background: #b8860b;
+  transform: translateY(-2px);
+}
+
+/* Front of Envelope */
+.env-front {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  /* create an envelope front shape using borders */
+  border-left: 160px solid #d4c29c;
+  border-right: 160px solid #d4c29c;
+  border-bottom: 110px solid #e2d2b3;
+  border-top: 110px solid transparent;
+  pointer-events: none;
+}
+
+/* Envelope Flap */
+.env-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 130px solid #c3b091;
+  border-bottom: 130px solid transparent;
+  transform-origin: top;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Open flap on hover */
+.envelope-wrapper:hover .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1; /* drops behind letter */
+}
+
+/* Wax Seal */
+.env-seal {
+  position: absolute;
+  top: -15px; /* positioned at the tip of the top border */
+  left: -25px; /* center horizontally */
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #721c24; /* default dark red */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s;
+}
+
+.seal-inner {
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13h-13L12 6.5z" fill="rgba(255,255,255,0.4)"/></svg>') no-repeat center center;
+  background-size: 20px;
+}
+
+/* Fade out seal when opened */
+.envelope-wrapper:hover .env-seal {
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .desk-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}

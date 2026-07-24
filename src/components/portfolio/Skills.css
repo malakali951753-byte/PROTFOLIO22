@@ -1,0 +1,73 @@
+.skills-section {
+  padding: 100px 20px;
+  background-color: var(--color-bg-dark);
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.skills-container {
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+}
+
+.skills-title {
+  font-family: var(--font-title);
+  font-size: 3rem;
+  color: var(--color-gold);
+  margin-bottom: 50px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.skill-item {
+  background: rgba(15, 10, 5, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.3); /* Subtle golden border */
+  padding: 30px 20px;
+  border-radius: 8px; /* Parchment badge look */
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--color-parchment);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.skill-icon {
+  font-size: 2.8rem;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+}
+
+.skill-name {
+  text-align: center;
+}
+
+.skill-item:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.4); /* Glowing golden aura */
+  transform: translateY(-8px);
+}
+
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
